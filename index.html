@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f1">
+<meta name="description" content="다섯 개의 방으로 이루어진 나의 AI 비서실 본부 — 방마다 오늘 할 일과 메모를 브라우저에만 저장합니다.">
+<title>🐾 나의 AI 비서실 본부</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4e7d6'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/map" aria-label="나의 AI 비서실 본부 — 전체 지도로">
+        <span class="brand-mark">🐾</span>
+        <span class="brand-text">나의 AI 비서실</span>
+      </a>
+      <nav class="tabs" id="tabs" aria-label="비서실 방 이동">
+        <button type="button" class="tab is-active" data-view="map">🗺️ <span>전체 지도</span></button>
+        <button type="button" class="tab" data-view="command">👑 <span>지휘실</span></button>
+        <button type="button" class="tab" data-view="invest">📈 <span>AI·투자실</span></button>
+        <button type="button" class="tab" data-view="research">🔍 <span>리서치실</span></button>
+        <button type="button" class="tab" data-view="archive">🗂️ <span>기록실</span></button>
+        <button type="button" class="tab" data-view="lounge">☕ <span>라운지</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ============ 전체 지도 ============ -->
+    <section class="view" id="view-map">
+
+      <div class="banner">
+        <div class="banner-copy">
+          <p class="eyebrow">🗺️ 전체 지도</p>
+          <h1>🐾 나의 AI 비서실 본부</h1>
+          <p class="banner-sub"><span class="live-dot" aria-hidden="true"></span>5개 방이 대기 중이에요</p>
+          <p class="banner-desc">노션 <b>AI들의 장</b>에서 이어지는 다섯 개의 방이에요. 방을 누르면 그 방의 오늘 할 일과 메모를 바로 정리할 수 있어요.</p>
+        </div>
+        <a class="btn btn-primary banner-cta" href="https://www.notion.so/41a0c71adcb781769312db0e97f24786" target="_blank" rel="noopener">👉 노션 AI들의 장 열기 ↗</a>
+      </div>
+
+      <div class="controlbar">
+        <span class="chip chip-active">🗺️ 전체 지도</span>
+        <button type="button" class="toggle" id="motion-toggle" aria-pressed="true" title="캐릭터 움직임을 켜고 끕니다">
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
+          <span class="toggle-text" id="motion-label">움직임 ON</span>
+        </button>
+        <span class="badge"><span class="badge-dot" aria-hidden="true"></span>5개 방 가동</span>
+      </div>
+
+      <div class="map-card">
+        <div class="map" id="map">
+          <img class="map-img" src="office-5zones.jpg" width="1100" height="1100" alt="따뜻한 우드 톤의 3D 아이소메트릭 AI 비서실 본부 — 지휘실, AI·투자실, 리서치실, 기록실, 라운지" draggable="false" decoding="async">
+
+          <!-- 지휘실 -->
+          <button type="button" class="spot spot-command" data-room="command" aria-label="지휘실로 들어가기 — 제키, 총괄 비서">
+            <span class="walker">
+              <span class="bubble" aria-hidden="true">일정 정리 중</span>
+              <span class="avatar" style="--tone:#c99a5f">🐰</span>
+            </span>
+            <span class="label">👑 지휘실</span>
+          </button>
+
+          <!-- AI·투자실 -->
+          <button type="button" class="spot spot-invest" data-room="invest" aria-label="AI·투자실로 들어가기 — 인스틴트, AI 산업·투자 후보 탐색">
+            <span class="walker">
+              <span class="bubble" aria-hidden="true">AI 후보 스캔</span>
+              <span class="avatar" style="--tone:#8a79c9">🐶</span>
+            </span>
+            <span class="label">📈 AI·투자실</span>
+          </button>
+
+          <!-- 리서치실 -->
+          <button type="button" class="spot spot-research" data-room="research" aria-label="리서치실로 들어가기 — 리서치, 팩트체크·원문 검증">
+            <span class="walker">
+              <span class="bubble" aria-hidden="true">원문 확인 중</span>
+              <span class="avatar" style="--tone:#d98b5f">🐣</span>
+            </span>
+            <span class="label">🔍 리서치실</span>
+          </button>
+
+          <!-- 기록실 -->
+          <button type="button" class="spot spot-archive" data-room="archive" aria-label="기록실로 들어가기 — 몽키, 데일리 요약·기준 관리">
+            <span class="walker">
+              <span class="bubble" aria-hidden="true">오늘 기록 정리</span>
+              <span class="avatar" style="--tone:#a9784f">🐻</span>
+            </span>
+            <span class="label">🗂️ 기록실</span>
+          </button>
+
+          <!-- 라운지 -->
+          <button type="button" class="spot spot-lounge" data-room="lounge" aria-label="라운지로 들어가기 — 포크와 제니, 아이디어·협업 휴식 공간">
+            <span class="walker">
+              <span class="bubble" aria-hidden="true">아이디어 회의</span>
+              <span class="avatar avatar-pair" style="--tone:#6f8fa8">🐱<i style="--tone:#c4718f">🦊</i></span>
+            </span>
+            <span class="label">☕ 라운지</span>
+          </button>
+        </div>
+        <p class="map-note">방 이름이나 캐릭터를 누르면 그 방으로 들어가요. 캐릭터는 <b>움직임 ON</b>일 때 조용히 산책합니다.</p>
+      </div>
+
+      <ul class="room-strip" aria-label="방 바로가기">
+        <li><button type="button" data-room="command"><span class="mini-avatar" style="--tone:#c99a5f">🐰</span><span><b>지휘실</b><em>제키 · 총괄</em></span></button></li>
+        <li><button type="button" data-room="invest"><span class="mini-avatar" style="--tone:#8a79c9">🐶</span><span><b>AI·투자실</b><em>인스틴트 · AI·투자</em></span></button></li>
+        <li><button type="button" data-room="research"><span class="mini-avatar" style="--tone:#d98b5f">🐣</span><span><b>리서치실</b><em>리서치 · 팩트체크</em></span></button></li>
+        <li><button type="button" data-room="archive"><span class="mini-avatar" style="--tone:#a9784f">🐻</span><span><b>기록실</b><em>몽키 · 기록</em></span></button></li>
+        <li><button type="button" data-room="lounge"><span class="mini-avatar" style="--tone:#6f8fa8">🐱</span><span><b>라운지</b><em>포크 · 제니</em></span></button></li>
+      </ul>
+
+      <p class="privacy"><span aria-hidden="true">🔒</span> 체크 표시와 메모, 직접 추가한 할 일은 이 브라우저에만 저장돼요. 비서실 웹페이지에는 개인정보가 담기지 않아요.</p>
+    </section>
+
+    <!-- ============ 개별 방 (JS 렌더링) ============ -->
+    <section class="view" id="view-room" hidden></section>
+
+  </main>
+
+  <footer class="foot">
+    <span>🐾 나의 AI 비서실 본부</span>
+    <span class="foot-sep" aria-hidden="true">·</span>
+    <span>노션과 함께 쓰는 5개의 방</span>
+  </footer>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
