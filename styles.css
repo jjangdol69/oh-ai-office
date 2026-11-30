@@ -469,6 +469,7 @@ a{color:inherit}
   .map{max-width:none;margin:0}
   .map-note{font-size:12.5px;margin:12px 4px 14px}
   .room-strip{grid-template-columns:repeat(5,1fr);gap:10px}
+  #view-room{max-width:960px;margin:0 auto}
   .room-top{justify-content:flex-start;gap:10px}
   .room-hero{padding:22px 24px;gap:18px;flex-wrap:nowrap}
   .room-avatar{width:74px;height:74px;font-size:36px}
