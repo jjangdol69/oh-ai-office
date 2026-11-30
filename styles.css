@@ -464,10 +464,11 @@ a{color:inherit}
   .banner-desc{font-size:14px}
   .banner-cta{width:auto;flex:0 0 auto;margin-top:0;padding:12px 20px;font-size:14px}
   .controlbar{gap:10px;margin:16px 0 12px}
-  .map-card{padding:12px 12px 0;max-width:840px;margin:0 auto}
+  #view-map{max-width:880px;margin:0 auto}
+  .map-card{padding:12px 12px 0}
   .map{max-width:none;margin:0}
   .map-note{font-size:12.5px;margin:12px 4px 14px}
-  .room-strip{grid-template-columns:repeat(5,1fr);gap:10px;max-width:840px;margin-left:auto;margin-right:auto}
+  .room-strip{grid-template-columns:repeat(5,1fr);gap:10px}
   .room-top{justify-content:flex-start;gap:10px}
   .room-hero{padding:22px 24px;gap:18px;flex-wrap:nowrap}
   .room-avatar{width:74px;height:74px;font-size:36px}
