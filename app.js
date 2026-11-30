@@ -92,7 +92,6 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var motionBtn = document.getElementById('motion-toggle');
   var motionLabel = document.getElementById('motion-label');
-  var savedTimer = null;
 
   /* ---------- storage ---------- */
   function safeGet(key, fallback) {
@@ -121,7 +120,7 @@
   }
   function writeTasks(id, list) { safeSet('tasks:' + id, JSON.stringify(list)); }
   function readMemo(id) { return safeGet('memo:' + id, ''); }
-  function writeMemo(id, text) { safeSet('memo:' + id, text); }
+  function writeMemo(id, text) { return safeSet('memo:' + id, text); }
 
   /* ---------- motion ---------- */
   function applyMotion(on) {
